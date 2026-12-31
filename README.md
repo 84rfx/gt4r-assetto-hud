@@ -1,30 +1,29 @@
-# GT4 R-Spec HUD
+# GT4 R-Spec Assetto-style HUD
 
-Build tidak resmi **GT4 R-Spec v1.2.0** dengan HUD balap baru, untuk Android dan Windows.
-*Unofficial GT4 R-Spec v1.2.0 build with a new racing HUD for Android and Windows.*
+An unofficial build of **GT4 R-Spec v1.2.0** with a new racing HUD inspired by Assetto Corsa (CMRT), for Android and Windows.
 
-## Fitur
-- HUD gaya CMRT: leaderboard, delta, waktu sektor, status pit dan bendera
-- Radar dan spotter (“Car left”, “Car right”)
-- Race engineer bersuara (Android: suara Piper; Windows: suara bawaan sistem)
-- HUD untuk mode B-spec dan replay, layar Results baru
-- Lap formasi (bisa dinyalakan di Options)
-- Semua setting grafis bisa dipilih di Android
+## Features
+- CMRT-style HUD: leaderboard, delta, sector times, pit status and flags
+- Radar and spotter (“Car left”, “Car right”)
+- Voiced race engineer (Android: Piper voice; Windows: system voice)
+- HUD for B-spec mode and replays, plus a new Results screen
+- Formation lap (enable it in Options)
+- All graphics settings are selectable on Android
 
-## Cara build
-1. Fork repo ini, lalu buka tab **Actions**.
-2. Pilih **apk-hud** (Android) atau **win-hud** (Windows), lalu **Run workflow**.
-3. Unduh hasilnya di bagian **Artifacts**.
+## How to build
+1. Fork this repository and open the **Actions** tab.
+2. Choose **apk-hud** (Android) or **win-hud** (Windows), then click **Run workflow**.
+3. Download the result from **Artifacts**.
 
-Kamu butuh **disc image GT4 Spec II milikmu sendiri**. Repo ini tidak berisi game, ISO, atau asetnya.
+You need **your own GT4 Spec II disc image**. This repository contains no game, ISO or game assets.
 
-Di game, set **Options → Race display → Original** untuk memakai HUD ini.
+In game, set **Options → Race display → Original** to use this HUD.
 
-## Catatan
-- Android: arm64 dengan Vulkan. Windows: GPU dengan Vulkan.
-- APK ini terpasang sebagai **GT4 R-Spec Debug**, terpisah dari app resmi.
-- Proyek penggemar, tidak berafiliasi dengan Sony, Polyphony Digital, maupun pembuat aslinya.
+## Notes
+- Android: arm64 device with Vulkan. Windows: GPU with Vulkan.
+- The APK installs as **GT4 R-Spec Debug**, separate from the official app.
+- This is a fan project, not affiliated with Sony, Polyphony Digital, Kunos Simulazioni, CMRT or the original developers.
 
-## Kredit
-- [sxdot/GT4-SpecII-Revisited](https://github.com/sxdot/GT4-SpecII-Revisited) (lisensi MIT), dasar proyek ini
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) dan [Piper](https://github.com/rhasspy/piper) untuk suara engineer
+## Credits
+- [sxdot/GT4-SpecII-Revisited](https://github.com/sxdot/GT4-SpecII-Revisited) (MIT License), the base of this project
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [Piper](https://github.com/rhasspy/piper) for the engineer voice
