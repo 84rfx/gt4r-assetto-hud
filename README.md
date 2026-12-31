@@ -10,6 +10,22 @@ An unofficial build of **GT4 R-Spec v1.2.0** with a new racing HUD inspired by A
 - Formation lap (enable it in Options)
 - All graphics settings are selectable on Android
 
+## Android: install and move your mods
+This HUD build installs as a **separate app** (**GT4 R-Spec Debug**). Your mods and saves are **not** moved automatically. If you have never used the official app, just install the APK and skip this section.
+
+1. Download the APK from [Releases](../../releases) and install it. Allow “Install unknown apps” if asked.
+2. **Do not uninstall the official GT4 R-Spec app yet.** Uninstalling it deletes its data.
+3. Install [Files: Shortcut](https://play.google.com/store/apps/details?id=com.files.shortcut), which opens Android’s built-in file manager (hidden on many phones).
+4. Open **GT4 R-Spec Debug** once, then close both game apps.
+5. Open Files: Shortcut and tap **☰** (top left).
+6. Select **GT4 R-Spec** (the official app).
+7. Select the **mods** folder and everything else there (long-press one item, then **⋮ → Select all**).
+8. Tap **⋮ → Copy to**, open **☰**, choose **GT4 R-Spec Debug**, then tap **Copy**. Replace files if asked.
+9. Open **GT4 R-Spec Debug** and check that your mod cars and save are there.
+10. Only then, uninstall the official app if you want to.
+
+Button names can differ slightly between phones.
+
 ## How to build
 1. Fork this repository and open the **Actions** tab.
 2. Choose **apk-hud** (Android) or **win-hud** (Windows), then click **Run workflow**.
