@@ -2,6 +2,9 @@
 
 An unofficial build of **GT4 R-Spec v1.2.0** with a new racing HUD inspired by Assetto Corsa (CMRT), for Android and Windows.
 
+## About this update
+This project is an update of a project by **Yusril Ikhsan Imani** (shared on Facebook). The original had not been updated yet, so I updated it myself for GT4 R-Spec 1.2.0. This update is maintained by me, not by him, so please report problems here.
+
 ## Features
 - CMRT-style HUD: leaderboard, delta, sector times, pit status and flags
 - Radar and spotter (“Car left”, “Car right”)
@@ -41,5 +44,6 @@ In game, set **Options → Race display → Original** to use this HUD.
 - This is a fan project, not affiliated with Sony, Polyphony Digital, Kunos Simulazioni, CMRT or the original developers.
 
 ## Credits
+- **Yusril Ikhsan Imani**, author of the original project this update is based on
 - [sxdot/GT4-SpecII-Revisited](https://github.com/sxdot/GT4-SpecII-Revisited) (MIT License), the base of this project
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [Piper](https://github.com/rhasspy/piper) for the engineer voice
