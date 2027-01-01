@@ -1576,6 +1576,64 @@ jobs:
                       speed_blur = 0.45f * std::clamp((std::abs(float(cars[std::min(focus(), cars.size() - 1)].speed)) - 20.0f) / 55.0f, 0.0f, 1.0f);
                   world_->set_trail(dive && effect_settings_.use_ps2_trail() ? std::min(dive_.trail(), 0.8f) : speed_blur);''')
           SPEED
+      - name: Widget ban dan panas rem di sebelah pedal
+        run: |
+          python3 <<'TYRE'
+          import re
+          def sub(f, old, new):
+              t = open(f).read()
+              assert t.count(old) == 1, (f, old)
+              open(f, 'w').write(t.replace(old, new))
+          sub('src/gt4r/app/race_hud.h', 'u32 tire_rgb[4] = {0, 0, 0, 0}; // 0xBBGGRR\n', '''u32 tire_rgb[4] = {0, 0, 0, 0}; // 0xBBGGRR
+              bool tyre_box = false;
+              int tyre_level[4] = {0, 0, 0, 0};   // the game's: below 0 not warmed in yet, above 0 wearing (to 127)
+              float brake_heat[4] = {0, 0, 0, 0}; // 0..1
+          ''')
+          sub('src/gt4r/app/screen_race.cpp', '        h.pit_command = watched_ && !replaying_ && world_->pit_requested(shown_car);\n', '''        h.pit_command = watched_ && !replaying_ && world_->pit_requested(shown_car);
+                  h.tyre_box = !replaying_ && !demo && own;
+                  for (int w = 0; w < 4; ++w) {
+                      h.tyre_level[w] = h.tires_on ? world_->tire_level(shown_car, w) : 0;
+                      h.brake_heat[w] = std::clamp(float(me.wheels[w].brake_heat), 0.0f, 1.0f);
+                  }
+          ''')
+          f = 'src/gt4r/app/race_hud.cpp'
+          t = open(f).read()
+          a = t.index("    // Tyres (small, just left of the pedals), in the game's wear colours.")
+          b = t.index('    if (s.refuel && s.refuel_tank > 0)', a)
+          box = '''    // Tyres and brakes, just left of the pedals: each tyre in the game's colour (blue cold, green good, red worn) with
+              // what is left of it, and its brake's heat as a bar. Grey where the race does not wear tyres.
+              if (s.tyre_box) {
+                  const float x = 320 - 236, y = bottom - 68;
+                  box(x, y, 72, 58, dark);
+                  text(tiny, x + 36, y + 11, white, s.tires_on ? "TYRE  BRK" : "WEAR OFF", kCentered);
+                  for (int w = 0; w < 4; ++w) { // front left, front right, rear left, rear right
+                      const u32 c = s.tire_rgb[w];
+                      const Col col = s.tires_on ? Col{u8(c & 0xFF), u8(c >> 8 & 0xFF), u8(c >> 16 & 0xFF), 1} : lite;
+                      const bool right = w % 2 != 0;
+                      const float tx = x + (right ? 60.0f : 3.0f), ty = y + (w < 2 ? 15.0f : 36.0f);
+                      box(tx + 1, ty, 7, 18, col);
+                      box(tx, ty + 1, 9, 16, col);
+                      const float bx = x + (right ? 55.5f : 14.0f), heat = s.brake_heat[w];
+                      box(bx, ty, 2.5f, 18, lite);
+                      box(bx, ty + 18 * (1 - heat), 2.5f, 18 * heat, heat > 0.66f ? red : heat > 0.33f ? orange : gold);
+                      if (s.tires_on) {
+                          const int left = 100 - std::clamp(s.tyre_level[w], 0, 127) * 100 / 127;
+                          text(tiny, x + (right ? 45.0f : 27.0f), ty + 13, white, std::to_string(left), kCentered);
+                      }
+                  }
+              }
+          '''
+          open(f, 'w').write(t[:a] + box + t[b:])
+          TYRE
+      - name: Suara mesin mobil sendiri di kamera custom
+        run: |
+          python3 <<'SND'
+          f = 'src/gt4r/app/screen_race.cpp'
+          t = open(f).read()
+          old = '(custom() && custom()->mount == gt3r::race::CustomCamera::Mount::Follow);\n        const audio::CameraVelocity::View view'
+          assert t.count(old) == 1, old
+          open(f, 'w').write(t.replace(old, '(custom() && custom()->mount != gt3r::race::CustomCamera::Mount::Hood);\n        const audio::CameraVelocity::View view'))
+          SND
       - name: Suara engineer di Windows
         run: |
           python3 <<'WIN'

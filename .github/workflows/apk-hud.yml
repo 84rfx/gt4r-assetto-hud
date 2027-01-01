@@ -1776,6 +1776,15 @@ jobs:
           '''
           open(f, 'w').write(t[:a] + box + t[b:])
           TYRE
+      - name: Suara mesin mobil sendiri di kamera custom
+        run: |
+          python3 <<'SND'
+          f = 'src/gt4r/app/screen_race.cpp'
+          t = open(f).read()
+          old = '(custom() && custom()->mount == gt3r::race::CustomCamera::Mount::Follow);\n        const audio::CameraVelocity::View view'
+          assert t.count(old) == 1, old
+          open(f, 'w').write(t.replace(old, '(custom() && custom()->mount != gt3r::race::CustomCamera::Mount::Hood);\n        const audio::CameraVelocity::View view'))
+          SND
       - name: Kunci tanda tangan tetap (biar APK bisa di-update)
         run: |
           mkdir -p "$HOME/.android"
